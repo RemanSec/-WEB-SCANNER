@@ -1,0 +1,45 @@
+{% extends "base.html" %}
+{% block title %}WebScan - Report {{ scan_id }}{% endblock %}
+{% block body %}
+<section class="panel summary">
+  <div class="score-box grade-{{ scan.grade }}">
+    <span class="score">{{ scan.score }}</span>
+    <span class="grade-letter">Grade {{ scan.grade }}</span>
+  </div>
+  <div>
+    <h1>Scan report {{ scan_id }}</h1>
+    <p class="muted">{{ scan.target }} &middot; {{ created_at }} UTC</p>
+    <p class="muted">{{ scan.pages_scanned }} pages crawled &middot; {{ scan.requests_made }} requests</p>
+    <a class="btn btn-small" href="{{ url_for('report_json', scan_id=scan_id) }}">Download JSON</a>
+    <a class="btn btn-small btn-alt" href="{{ url_for('index') }}">New scan</a>
+  </div>
+</section>
+
+<section class="cards">
+  {% for level in ["CRITICAL", "HIGH", "MEDIUM", "LOW"] %}
+  <div class="card">
+    <span class="label">{{ level }}</span>
+    <span class="value sev-{{ level }}">{{ scan.counts[level] }}</span>
+  </div>
+  {% endfor %}
+</section>
+
+<section class="panel">
+  <h2>Findings</h2>
+  {% if scan.findings %}
+    {% for f in scan.findings %}
+    <article class="finding">
+      <div class="finding-head">
+        <span class="badge {{ f.severity }}">{{ f.severity }}</span>
+        <strong>{{ f.title }}</strong>
+      </div>
+      <p>{{ f.detail }}</p>
+      {% if f.url %}<p class="muted">Where: {{ f.url }}</p>{% endif %}
+      <p class="fix"><strong>How to fix:</strong> {{ f.fix }}</p>
+    </article>
+    {% endfor %}
+  {% else %}
+    <p class="muted">No issues found by these checks. That does not prove the site is secure.</p>
+  {% endif %}
+</section>
+{% endblock %}

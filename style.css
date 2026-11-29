@@ -1,0 +1,103 @@
+:root {
+  --bg: #0b1220;
+  --panel: #131c2e;
+  --border: #22304a;
+  --text: #e6edf7;
+  --muted: #8a9bb8;
+  --accent: #3b82f6;
+  --critical: #b91c1c;
+  --high: #ef4444;
+  --medium: #f59e0b;
+  --low: #22c55e;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.55;
+}
+
+a { color: var(--accent); }
+.muted { color: var(--muted); font-size: 0.92rem; }
+
+.topbar {
+  display: flex; align-items: center; gap: 16px;
+  padding: 14px 28px; background: var(--panel);
+  border-bottom: 1px solid var(--border);
+}
+.brand { font-size: 1.2rem; font-weight: 700; color: var(--text); text-decoration: none; }
+
+.container { max-width: 980px; margin: 0 auto; padding: 24px 20px 60px; }
+
+.panel {
+  background: var(--panel); border: 1px solid var(--border);
+  border-radius: 12px; padding: 22px; margin-bottom: 20px;
+}
+.panel h1 { font-size: 1.4rem; margin-bottom: 6px; }
+.panel h2 { font-size: 1.1rem; margin-bottom: 14px; }
+
+label { display: block; margin: 16px 0 6px; font-weight: 600; }
+label.check { display: flex; align-items: center; gap: 10px; font-weight: 400; }
+
+input[type="text"] {
+  width: 100%; padding: 12px; background: #0e1626; color: var(--text);
+  border: 1px solid var(--border); border-radius: 8px; font-size: 1rem;
+}
+input[type="text"]:focus { outline: none; border-color: var(--accent); }
+
+.btn {
+  display: inline-block; margin-top: 16px; padding: 11px 20px;
+  border: none; border-radius: 8px; background: var(--accent);
+  color: white; font-size: 0.95rem; font-weight: 600;
+  cursor: pointer; text-decoration: none;
+}
+.btn:hover { filter: brightness(1.12); }
+.btn:disabled { opacity: 0.5; cursor: wait; }
+.btn-small { padding: 8px 14px; font-size: 0.85rem; margin-top: 10px; }
+.btn-alt { background: #334155; }
+
+.status { margin-top: 14px; color: var(--muted); }
+.status.error { color: var(--high); }
+
+.table { width: 100%; border-collapse: collapse; font-size: 0.92rem; }
+.table th { text-align: left; color: var(--muted); padding: 10px; border-bottom: 1px solid var(--border); }
+.table td { padding: 10px; border-bottom: 1px solid var(--border); word-break: break-all; }
+
+.grade { display: inline-block; min-width: 28px; text-align: center; padding: 2px 8px; border-radius: 6px; font-weight: 700; }
+.grade-A { background: var(--low); color: #04210e; }
+.grade-B { background: #84cc16; color: #1a2e05; }
+.grade-C { background: var(--medium); color: #2b1a02; }
+.grade-D { background: #f97316; color: #2b1002; }
+.grade-F { background: var(--critical); color: white; }
+
+.summary { display: flex; align-items: center; gap: 26px; flex-wrap: wrap; }
+.score-box {
+  width: 130px; height: 130px; border-radius: 50%;
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+}
+.score { font-size: 2.6rem; font-weight: 800; line-height: 1; }
+.grade-letter { font-size: 0.85rem; font-weight: 700; margin-top: 4px; }
+
+.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 16px; margin-bottom: 20px; }
+.card { background: var(--panel); border: 1px solid var(--border); border-radius: 12px; padding: 16px; display: flex; flex-direction: column; }
+.card .label { color: var(--muted); font-size: 0.8rem; letter-spacing: 0.06em; margin: 0; }
+.card .value { font-size: 2rem; font-weight: 700; }
+.sev-CRITICAL { color: var(--critical); }
+.sev-HIGH { color: var(--high); }
+.sev-MEDIUM { color: var(--medium); }
+.sev-LOW { color: var(--low); }
+
+.finding { padding: 16px 0; border-bottom: 1px solid var(--border); }
+.finding:last-child { border-bottom: none; }
+.finding-head { display: flex; align-items: center; gap: 10px; margin-bottom: 6px; }
+.finding p { margin-top: 4px; }
+.fix { color: #bfe3c9; }
+
+.badge { padding: 3px 10px; border-radius: 999px; font-size: 0.72rem; font-weight: 700; color: white; }
+.badge.CRITICAL { background: var(--critical); }
+.badge.HIGH { background: var(--high); }
+.badge.MEDIUM { background: var(--medium); color: #1a1a1a; }
+.badge.LOW { background: var(--low); color: #0b1a10; }

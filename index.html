@@ -1,0 +1,45 @@
+{% extends "base.html" %}
+{% block title %}WebScan - New scan{% endblock %}
+{% block body %}
+<section class="panel">
+  <h1>Scan a website</h1>
+  <p class="muted">Only scan sites you own or have written permission to test. By default this tool accepts localhost and private-network addresses.</p>
+  <form id="scanForm">
+    <label for="url">Target address</label>
+    <input id="url" type="text" placeholder="http://127.0.0.1:5001" autocomplete="off" required>
+    <label class="check">
+      <input id="authorized" type="checkbox">
+      I own this website or have written permission to test it
+    </label>
+    <button class="btn" id="scanBtn" type="submit">Start scan</button>
+  </form>
+  <p id="status" class="status"></p>
+</section>
+
+<section class="panel">
+  <h2>Recent scans</h2>
+  {% if history %}
+  <table class="table">
+    <thead>
+      <tr><th>Target</th><th>Time (UTC)</th><th>Grade</th><th>Score</th><th></th></tr>
+    </thead>
+    <tbody>
+      {% for h in history %}
+      <tr>
+        <td>{{ h.target }}</td>
+        <td>{{ h.created_at }}</td>
+        <td><span class="grade grade-{{ h.grade }}">{{ h.grade }}</span></td>
+        <td>{{ h.score }}/100</td>
+        <td><a href="{{ url_for('report', scan_id=h.id) }}">View report</a></td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+  {% else %}
+  <p class="muted">No scans yet. Start one above.</p>
+  {% endif %}
+</section>
+{% endblock %}
+{% block scripts %}
+<script src="{{ url_for('static', filename='app.js') }}"></script>
+{% endblock %}
