@@ -17,3 +17,26 @@ Built with Python and Flask, it provides a simple web-based interface for author
 **Purpose:** To learn practical web application security, ethical hacking, and vulnerability assessment.
 
 *For educational purposes and authorized security testing only.*
+
+PROJECT STRUCTURE
+WEB-SCAN/
+│
+├── app.py
+├── scanner.py
+├── checks.py
+├── target_app.py
+├── requirements.txt
+├── webscan.db
+│
+├── static/
+│   ├── app.js
+│   └── style.css
+│
+├── templates/
+│   ├── base.html
+│   ├── index.html
+│   └── report.html
+│
+├── __pycache__/
+│
+└── venv/
